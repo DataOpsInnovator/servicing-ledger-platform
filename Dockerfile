@@ -13,7 +13,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
 WORKDIR /app
 # No runtime installer or bundled installer wheels are needed.
 RUN python -m pip uninstall -y pip setuptools wheel \
-    && rm -rf /usr/local/lib/python3.13/ensurepip \
+    && rm -rf /usr/local/lib/python3.15/ensurepip \
     && addgroup -S -g 10001 app \
     && adduser -S -D -H -u 10001 -G app app \
     && mkdir -p /data && chown 10001:10001 /data
