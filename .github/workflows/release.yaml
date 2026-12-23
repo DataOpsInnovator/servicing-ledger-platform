@@ -21,7 +21,7 @@ jobs:
     env:
       TEST_POSTGRES_DSN: postgresql://postgres:disposable-ci-only@localhost:5432/ledger
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -42,7 +42,7 @@ jobs:
       COSIGN_REPOSITORY: ${{ vars.SIGNATURE_REPOSITORY }}
       AWS_REGION: ${{ vars.AWS_REGION }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build image
         run: docker build -t "ledger:${GITHUB_SHA}" .
       - name: Vulnerability gate
@@ -58,12 +58,12 @@ jobs:
           image-ref: ledger:${{ github.sha }}
           format: cyclonedx
           output: sbom.cdx.json
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: ${{ vars.AWS_RELEASE_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
       - uses: aws-actions/amazon-ecr-login@v2
-      - uses: sigstore/cosign-installer@v3.10.0
+      - uses: sigstore/cosign-installer@v4.1.3
         with:
           cosign-release: 'v2.6.5'
       - name: Push, sign, attest and verify immutable digest
@@ -85,7 +85,7 @@ jobs:
           printf '%s\n' "$image" > released-image.txt
           echo "### Verified release" >> "$GITHUB_STEP_SUMMARY"
           echo "\`$image\` — promote this digest by reviewed GitOps PR." >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-evidence
           path: |
